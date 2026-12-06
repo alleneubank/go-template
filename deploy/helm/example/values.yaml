@@ -1,0 +1,27 @@
+# image.repository and image.digest are required; set them from the image ko publishes.
+image:
+  repository: ""
+  digest: ""
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+env:
+  LOG_LEVEL: info
+  SHUTDOWN_TIMEOUT: 20s
+
+service:
+  port: 8080
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    memory: 128Mi
+
+serviceMonitor:
+  enabled: false
+  # Labels the Prometheus operator selects on, for example `release: kube-prometheus-stack`.
+  labels: {}
+  interval: 30s

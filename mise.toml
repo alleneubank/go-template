@@ -1,0 +1,57 @@
+[tools]
+go = "1.27.4"
+"aqua:golangci/golangci-lint" = "2.15.0"
+"aqua:ko-build/ko" = "0.19.1"
+"aqua:helm/helm" = "4.3.2"
+"aqua:google/go-containerregistry" = "0.22.1"
+"aqua:evilmartians/lefthook" = "2.3.1"
+"aqua:jqlang/jq" = "1.8.2"
+"aqua:BurntSushi/ripgrep" = "16.0.0"
+
+[settings]
+lockfile = true
+
+[tasks.fmt]
+description = "Format Go sources"
+run = "golangci-lint fmt"
+
+[tasks.lint]
+description = "golangci-lint and nilaway"
+# nilaway reports only this module's non-test code: a test that dereferences nil fails on its own,
+# and stdlib paths such as http.Client.Do produce false positives.
+run = ["golangci-lint run", "go tool nilaway -include-pkgs=$(go list -m) -exclude-test-files ./..."]
+
+[tasks.vuln]
+description = "Known vulnerabilities in reachable code"
+run = "go tool govulncheck ./..."
+
+[tasks.tidy]
+description = "Fail if go.mod or go.sum is not tidy"
+run = "go mod tidy -diff"
+
+[tasks.helm]
+description = "Lint the Helm charts"
+run = "helm lint deploy/helm/*"
+
+[tasks.check]
+description = "Format check, lint, vet, tidy, vulnerabilities, Helm lint"
+run = [
+  "golangci-lint fmt --diff",
+  "go vet ./...",
+  { task = "lint" },
+  { task = "tidy" },
+  { task = "vuln" },
+  { task = "helm" },
+]
+
+[tasks.test]
+description = "Tests with the race detector, shuffled"
+run = "go test -race -shuffle=on -count=1 ./..."
+
+[tasks.build]
+description = "Build every command"
+run = "go build -trimpath -o bin/ ./cmd/..."
+
+[tasks.image]
+description = "Build the example image locally with ko"
+run = "ko build --local ./cmd/example"
