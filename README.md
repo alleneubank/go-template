@@ -20,9 +20,9 @@ mise run test
 mise run build
 ```
 
-Run `mise run fmt` to fix formatting before committing. The pre-commit hook checks
-Go formatting, lint and module tidiness when relevant files are staged. The pre-push
-hook runs checks and tests. See [SETUP.md](SETUP.md) for service naming and packaging.
+The pre-commit hook formats staged Go files and stages the fixes before linting. It also
+checks module tidiness when `go.mod` or `go.sum` is staged. The pre-push hook runs
+checks and tests. See [SETUP.md](SETUP.md) for service naming and packaging.
 
 ## Tasks
 

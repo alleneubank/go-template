@@ -7,7 +7,7 @@ ko images, a Helm chart, and a mise-pinned toolchain.
 
 ```bash
 mise trust
-mise install --locked    # install pinned tools (go, golangci-lint, ko, helm, crane, lefthook)
+mise install --locked    # install pinned tools (go, golangci-lint, ko, helm, crane, lefthook, jq, ripgrep)
 mise exec -- lefthook install  # git hooks
 mise run check           # format check, go fix, vet, golangci-lint, nilaway, tidy, govulncheck, helm lint
 mise run test            # go test -race -shuffle=on
