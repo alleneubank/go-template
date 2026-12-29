@@ -6,14 +6,15 @@ ko images, a Helm chart, and a mise-pinned toolchain.
 ## Quick Reference
 
 ```bash
+mise trust
 mise install --locked    # install pinned tools (go, golangci-lint, ko, helm, crane, lefthook, jq, ripgrep)
-lefthook install         # git hooks
-mise run check           # format check, vet, golangci-lint, nilaway, tidy, govulncheck, helm lint
+mise exec -- lefthook install  # git hooks
+mise run check           # format check, go fix, vet, golangci-lint, nilaway, tidy, govulncheck, helm lint
 mise run test            # go test -race -shuffle=on
 mise run build           # binaries into bin/
 mise run fmt             # gofumpt + gci via golangci-lint
 mise run image           # ko build into the local Docker daemon
-HTTP_ADDR=:8080 go run ./cmd/example
+HTTP_ADDR=:8080 mise exec -- go run ./cmd/example
 ```
 
 ## Project Layout
@@ -65,5 +66,5 @@ There is no `pkg/`. Add a second module (`go.work`) only for code versioned sepa
 | lefthook | Git hooks |
 | mise | Pinned, checksum-locked tools and tasks (`mise.toml`, `mise.lock`) |
 
-Weekly, `.github/workflows/update-deps.yml` bumps tools, Go modules, `go.mod` tools and the base
-image digest, verifies, and commits to `main`.
+Weekly, `.github/workflows/update-deps.yml` updates the Go directive, mise pins, Go modules,
+Go tools and the base image digest, verifies the result, and commits changes to `main`.

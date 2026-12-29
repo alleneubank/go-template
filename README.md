@@ -6,25 +6,29 @@ itself weekly.
 
 ## Getting started
 
-Create a repository from this template. With [mise](https://mise.jdx.dev) installed:
+Create a repository from this template and clone it. From its root, with
+[mise](https://mise.jdx.dev), Git, Bash and a C compiler for race tests installed,
+replace `github.com/acme/orders` with the new module path and run
 
 ```sh
 mise trust
 mise install --locked
-scripts/setup.sh github.com/<owner>/<repo>
-lefthook install
+mise exec -- scripts/setup.sh github.com/acme/orders
+mise exec -- lefthook install
 mise run check
 mise run test
+mise run build
 ```
 
-`setup.sh` renames the module path in `go.mod` and every import. It does not touch this README,
-`LICENSE` (which covers the template), the `example` command or chart names. Change those by hand.
+The pre-commit hook formats staged Go files and stages the fixes before linting. It also
+checks module tidiness when `go.mod` or `go.sum` is staged. The pre-push hook runs
+checks and tests. See [SETUP.md](SETUP.md) for service naming and packaging.
 
 ## Tasks
 
 | Command | Does |
 |---|---|
-| `mise run check` | gofumpt/gci format check, `go vet`, golangci-lint, nilaway, `go mod tidy -diff`, govulncheck, helm lint |
+| `mise run check` | gofumpt/gci format check, `go fix -diff`, `go vet`, golangci-lint, nilaway, `go mod tidy -diff`, govulncheck, helm lint |
 | `mise run test` | `go test -race -shuffle=on -count=1 ./...` |
 | `mise run build` | build every `cmd/` into `bin/` |
 | `mise run fmt` | format |

@@ -34,9 +34,10 @@ description = "Lint the Helm charts"
 run = "helm lint deploy/helm/*"
 
 [tasks.check]
-description = "Format check, lint, vet, tidy, vulnerabilities, Helm lint"
+description = "Format check, go fix, lint, vet, tidy, vulnerabilities, Helm lint"
 run = [
   "golangci-lint fmt --diff",
+  "go fix -diff ./...",
   "go vet ./...",
   { task = "lint" },
   { task = "tidy" },

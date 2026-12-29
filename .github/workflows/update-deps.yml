@@ -6,35 +6,41 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  actions: write # start CI
+  contents: write # push the update
 
 jobs:
   update:
     name: Update Dependencies
     # macOS, so a bump to a release without macOS builds fails here instead of landing a lockfile
-    # that `mise install --locked` rejects on a Mac. CI's Linux jobs cover the other side.
+    # that `mise install --locked` rejects on a Mac. The last step starts CI, whose Linux jobs cover the
+    # other side.
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
 
       - name: Update mise toolchain pins and lockfile
         run: mise upgrade --bump && mise install --locked
 
       - name: Update Go modules and tools
         run: |
+          go get "go@$(go env GOVERSION)"
           go get -u ./... && go get -u tool
           go mod tidy
 
       - name: Refresh the ko base image digest
         run: |
           digest=$(crane digest cgr.dev/chainguard/static:latest)
-          sed -i '' -E "s|(cgr.dev/chainguard/static@)sha256:[0-9a-f]+|\1${digest}|" .ko.yaml
+          sed -E "s|(cgr.dev/chainguard/static@)sha256:[0-9a-f]+|\1${digest}|" .ko.yaml > .ko.yaml.tmp
+          mv .ko.yaml.tmp .ko.yaml
 
       - name: Verify
         run: mise run check && mise run test && mise run build
 
       - name: Commit and push
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -44,4 +50,6 @@ jobs:
           else
             git commit -m "chore: weekly dependency updates"
             git push
+            # GitHub starts no workflow for a push made with the job's own token.
+            gh workflow run ci.yml --ref "$GITHUB_REF_NAME"
           fi

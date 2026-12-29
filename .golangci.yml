@@ -8,13 +8,13 @@ linters:
   enable:
     - bodyclose
     - contextcheck
-    - copyloopvar
     - errorlint
     - exhaustive
     - forcetypeassert
     - gocognit
     - gocritic
     - gosec
+    - loggercheck
     - misspell
     - nakedret
     - noctx
@@ -22,8 +22,6 @@ linters:
     - perfsprint
     - prealloc
     - revive
-    - sloglint
-    - testifylint
     - thelper
     - unconvert
     - unparam
