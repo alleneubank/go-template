@@ -1,6 +1,6 @@
 module github.com/alleneubank/go-template
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/prometheus/client_golang v1.25.0
@@ -20,7 +20,7 @@ require (
 	github.com/prometheus/procfs v0.23.0 // indirect
 	go.uber.org/dig v1.19.0 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
-	go.uber.org/nilaway v0.0.0-20261228022306-5a29d8c0e87c // indirect
+	go.uber.org/nilaway v0.0.0-20261229140338-322dedfa8ef2 // indirect
 	golang.org/x/exp/typeparams v0.0.0-20261221221335-b60be12c2001 // indirect
 	golang.org/x/mod v0.44.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect

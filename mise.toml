@@ -5,8 +5,6 @@ go = "1.27.5"
 "aqua:helm/helm" = "4.3.3"
 "aqua:google/go-containerregistry" = "0.22.1"
 "aqua:evilmartians/lefthook" = "2.3.3"
-"aqua:jqlang/jq" = "1.8.2"
-"aqua:BurntSushi/ripgrep" = "16.0.0"
 
 [settings]
 lockfile = true
@@ -34,9 +32,10 @@ description = "Lint the Helm charts"
 run = "helm lint deploy/helm/*"
 
 [tasks.check]
-description = "Format check, lint, vet, tidy, vulnerabilities, Helm lint"
+description = "Format check, go fix, lint, vet, tidy, vulnerabilities, Helm lint"
 run = [
   "golangci-lint fmt --diff",
+  "go fix -diff ./...",
   "go vet ./...",
   { task = "lint" },
   { task = "tidy" },

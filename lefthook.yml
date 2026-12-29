@@ -1,16 +1,12 @@
 pre-commit:
   parallel: true
   commands:
-    format:
-      glob: '*.go'
-      run: golangci-lint fmt {staged_files}
-      stage_fixed: true
     lint:
       glob: '*.go'
-      run: golangci-lint run --new-from-rev=HEAD
+      run: mise exec -- golangci-lint run
     tidy:
       glob: 'go.{mod,sum}'
-      run: go mod tidy -diff
+      run: mise run tidy
 
 pre-push:
   commands:
